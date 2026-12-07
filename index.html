@@ -489,7 +489,7 @@ footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: cen
     });
   }
   const posOf = key => stackPos[key] == null ? 9999 : stackPos[key];
-  const jiraLink = key => key ? `<a class="mono" href="${h(data.jira_base)}/browse/${h(key)}" target="_blank" rel="noopener">${h(key)}</a>` : '';
+  const jiraLink = key => { if (!key) return ''; const ax = data.cards && data.cards[key] && data.cards[key].axisc_key; return `<a class="mono" href="${h(data.jira_base)}/browse/${h(ax || key)}" target="_blank" rel="noopener">${h(key)}</a>${ax ? ` <span class="dim mono">${h(ax)}</span>` : ''}`; };
   const isSp = url => /\.sharepoint\.com\//.test(url || '');
   // SharePoint opens .md/.patch/.txt as downloads, so every SharePoint link is the folder view; `file` is the file to open there.
   const spLink = (url, label, file) => url ? `<a class="sp" href="${h(url)}" target="_blank" rel="noopener" title="${h(file ? `SharePoint folder; open ${file} there` : 'SharePoint folder')}">${h(label)}${file ? ` <span class="file">${h(file)}</span>` : ''}</a>` : '';
